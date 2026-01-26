@@ -2,42 +2,42 @@
   "checklist": [
     {
       "id": "entity_mention",
-      "name": "브랜드/제품 엔티티 명시",
-      "description": "LLM이 인식할 수 있는 명확한 엔티티 정보",
+      "name": "Brand/Product Entities",
+      "description": "Clear entities recognizable to LLMs",
       "status": "pass",
-      "current_value": "LG Electronics, StanbyME, 스탠바이미 명시됨",
+      "current_value": "LG Electronics, LG gram Pro 17, Intel Core Ultra clearly mentioned",
       "recommendation": null
     },
     {
       "id": "structured_specs",
-      "name": "구조화된 스펙 정보",
-      "description": "LLM이 파싱 가능한 형태의 스펙 테이블",
+      "name": "Structured Specs",
+      "description": "Specs table in a machine-readable format",
       "status": "pass",
-      "current_value": "스펙 테이블 구조화 완료",
+      "current_value": "Specs are structured with labels and values",
       "recommendation": null
     },
     {
       "id": "qa_format",
-      "name": "Q&A 형식 콘텐츠",
-      "description": "자연어 질문-답변 형태의 FAQ",
+      "name": "Q&A Format Content",
+      "description": "FAQ in question-answer format",
       "status": "warning",
-      "current_value": "FAQ 섹션 있으나 3개 항목만 존재",
-      "recommendation": "자주 검색되는 질문 5개 이상 추가 권장: '배터리 지속시간', '벽걸이 가능 여부', 'USB 연결 방법' 등"
+      "current_value": "FAQ exists but only 2 entries",
+      "recommendation": "Add at least 5 FAQ items (battery life, ports, weight, OS, warranty)."
     },
     {
       "id": "comparison_info",
-      "name": "비교 정보",
-      "description": "경쟁 제품 또는 시리즈 내 비교 정보",
+      "name": "Comparison Information",
+      "description": "Comparison against related models",
       "status": "fail",
-      "current_value": "비교 정보 없음",
-      "recommendation": "스탠바이미 Go vs 스탠바이미 2세대 비교 테이블 추가"
+      "current_value": "No comparison table provided",
+      "recommendation": "Add a comparison table: LG gram Pro 17 vs LG gram 17 (weight, CPU, display)."
     },
     {
       "id": "use_case_scenarios",
-      "name": "사용 시나리오",
-      "description": "구체적인 사용 상황 서술",
+      "name": "Use Case Scenarios",
+      "description": "Specific usage scenarios for the product",
       "status": "pass",
-      "current_value": "주방, 침실, 캠핑 시나리오 포함",
+      "current_value": "Work, travel, and student use cases included",
       "recommendation": null
     }
   ],

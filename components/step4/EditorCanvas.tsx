@@ -21,19 +21,32 @@ export default function EditorCanvas({
       ? scenario.final_pdp_images
       : [scenario.final_pdp_image];
 
+  const formatLabel = (path: string) => {
+    const fileName = path.split("/").pop() ?? "";
+    const base = fileName.replace(/\.[^/.]+$/, "");
+    const trimmed = base.replace(/^\d+-\d+-/, "");
+    return trimmed
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (char) => char.toUpperCase());
+  };
+
   return (
-    <div className="flex flex-1 flex-col rounded-lg border border-gray-200 bg-white">
+    <div className="flex h-[520px] flex-col rounded-lg border border-gray-200 bg-white lg:h-[620px]">
       <div className="flex-1 overflow-y-auto p-4">
         <div className="space-y-3">
-          {finalImages.map((image) => (
-            <ImageWithFallback
-              key={image}
-              src={image}
-              alt={`${scenario.product.name} PDP`}
-              fallbackType="pdp-full"
-              status="generated"
-              className="w-full rounded-md object-cover"
-            />
+          {finalImages.map((image, index) => (
+            <div key={image} className="space-y-2">
+              <p className="text-xs font-semibold text-gray-500">
+                {index + 1}. {formatLabel(image)}
+              </p>
+              <ImageWithFallback
+                src={image}
+                alt={`${scenario.product.name} PDP`}
+                fallbackType="pdp-full"
+                status="generated"
+                className="w-full rounded-md object-cover"
+              />
+            </div>
           ))}
         </div>
         <div className="mt-4 space-y-3">

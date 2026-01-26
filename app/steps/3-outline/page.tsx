@@ -172,6 +172,14 @@ export default function Step3Page() {
         availableComponents={availableComponents}
         onAdd={handleAddComponent}
       />
+      {isGenerating && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80">
+          <div className="flex flex-col items-center gap-3 rounded-lg bg-white px-6 py-4 shadow-lg">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+            <p className="text-sm text-gray-600">생성 중...</p>
+          </div>
+        </div>
+      )}
     </StepLayout>
   );
 }

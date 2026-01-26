@@ -5,7 +5,7 @@
       "product": {
         "sku": "SKU-DEMO-001",
         "name": "제품명 (추후 입력)",
-        "category": "가전/전자",
+        "category": "Appliance",
         "thumbnail": "/assets/scenarios/scenario-01/thumbnail.png"
       },
       "original_components": ["reviews", "key_features", "lineup"],
@@ -30,7 +30,7 @@
       "product": {
         "sku": "SKU-DEMO-002",
         "name": "제품명 (추후 입력)",
-        "category": "가전/전자",
+        "category": "TV/Audio",
         "thumbnail": "/assets/scenarios/scenario-02/thumbnail.png"
       },
       "original_components": ["hero", "specs_table"],
@@ -54,7 +54,7 @@
       "product": {
         "sku": "SKU-DEMO-003",
         "name": "제품명 (추후 입력)",
-        "category": "가전/전자",
+        "category": "Heating&Cooling",
         "thumbnail": "/assets/scenarios/scenario-03/thumbnail.png"
       },
       "original_components": ["hero", "key_features"],
@@ -80,7 +80,7 @@
       "product": {
         "sku": "LGD2C-GRAM-PRO-17",
         "name": "LG gram Pro 17-inch",
-        "category": "가전/전자",
+        "category": "Computing",
         "thumbnail": "/assets/scenarios/scenario-04/thumbnail.png"
       },
       "original_components": [

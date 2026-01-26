@@ -12,7 +12,7 @@
       "id": "tiktok",
       "name": "TikTok Shop",
       "region": "global",
-      "logo": "/assets/logos/tiktok.png",
+      "logo": "/assets/logos/logo-tiktokshop.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "required", "order": 2 },
@@ -35,7 +35,7 @@
       "id": "lazada",
       "name": "Lazada",
       "region": "sea",
-      "logo": "/assets/logos/lazada.png",
+      "logo": "/assets/logos/logo-lazada.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "required", "order": 2 },
@@ -58,7 +58,7 @@
       "id": "shopee",
       "name": "Shopee",
       "region": "sea",
-      "logo": "/assets/logos/shopee.png",
+      "logo": "/assets/logos/logo-shopee.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -81,7 +81,7 @@
       "id": "mercado_libre",
       "name": "Mercado Libre",
       "region": "latam",
-      "logo": "/assets/logos/mercado-libre.png",
+      "logo": "/assets/logos/logo-mercado-libre.webp",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -104,7 +104,7 @@
       "id": "flipkart",
       "name": "Flipkart",
       "region": "india",
-      "logo": "/assets/logos/flipkart.png",
+      "logo": "/assets/logos/logo-flipkart.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -127,7 +127,7 @@
       "id": "rakuten",
       "name": "Rakuten",
       "region": "japan",
-      "logo": "/assets/logos/rakuten.png",
+      "logo": "/assets/logos/logo-rakuten.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -150,7 +150,7 @@
       "id": "nocnoc",
       "name": "Nocnoc",
       "region": "sea",
-      "logo": "/assets/logos/nocnoc.png",
+      "logo": "/assets/logos/logo-nocnoc.webp",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -173,7 +173,7 @@
       "id": "makro",
       "name": "Makro Marketplace",
       "region": "sea",
-      "logo": "/assets/logos/makro.png",
+      "logo": "/assets/logos/logo-makro.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -196,7 +196,7 @@
       "id": "ebay",
       "name": "eBay",
       "region": "global",
-      "logo": "/assets/logos/ebay.png",
+      "logo": "/assets/logos/logo-ebay.avif",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
@@ -226,7 +226,7 @@
       "id": "otto",
       "name": "OTTO",
       "region": "eu",
-      "logo": "/assets/logos/otto.png",
+      "logo": "/assets/logos/logo-otto.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },

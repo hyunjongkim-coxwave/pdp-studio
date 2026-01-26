@@ -5,9 +5,25 @@ import ImageWithFallback from "@/components/common/ImageWithFallback";
 
 interface ProductPreviewProps {
   scenario: Scenario | null;
+  isLoading?: boolean;
 }
 
-export default function ProductPreview({ scenario }: ProductPreviewProps) {
+const formatComponentLabel = (value: string) => {
+  return value
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
+export default function ProductPreview({ scenario, isLoading }: ProductPreviewProps) {
+  if (isLoading) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white p-6 text-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+        <p className="mt-3 text-sm text-gray-500">미리보기를 불러오는 중...</p>
+      </div>
+    );
+  }
+
   if (!scenario) {
     return (
       <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white p-6 text-center">
@@ -24,7 +40,7 @@ export default function ProductPreview({ scenario }: ProductPreviewProps) {
   return (
     <div className="flex h-full flex-col rounded-lg border border-gray-200 bg-white p-4">
       <h2 className="text-sm font-semibold text-gray-800">원본 D2C PDP 미리보기</h2>
-      <div className="mt-3 h-[420px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
+      <div className="mt-3 h-[520px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
         <div className="space-y-3">
           {originalImages.map((image) => (
             <ImageWithFallback
@@ -44,9 +60,9 @@ export default function ProductPreview({ scenario }: ProductPreviewProps) {
           {scenario.original_components.map((component) => (
             <span
               key={component}
-              className="rounded-full border border-gray-200 bg-gray-100 px-2.5 py-1 text-xs text-gray-600"
+              className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-700"
             >
-              {component}
+              {formatComponentLabel(component)}
             </span>
           ))}
         </div>

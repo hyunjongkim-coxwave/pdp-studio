@@ -2,50 +2,50 @@
   "checklist": [
     {
       "id": "meta_title",
-      "name": "메타 타이틀",
-      "description": "50-60자 이내, 주요 키워드 포함",
+      "name": "Meta Title",
+      "description": "50-60 characters, include primary keyword",
       "status": "pass",
-      "current_value": "LG 스탠바이미 27인치 이동식 스마트 터치스크린",
+      "current_value": "LG gram Pro 17-inch Ultra-Lightweight Laptop | 2024",
       "recommendation": null
     },
     {
       "id": "meta_description",
-      "name": "메타 디스크립션",
-      "description": "150-160자 이내, 행동 유도 문구 포함",
+      "name": "Meta Description",
+      "description": "150-160 characters with a clear benefit",
       "status": "warning",
-      "current_value": "LG 스탠바이미를 만나보세요.",
-      "recommendation": "디스크립션이 너무 짧습니다. 제품 특징과 혜택을 추가하세요. 예: 'LG 스탠바이미 27인치 - 어디서나 즐기는 이동식 스마트 터치스크린. 넷플릭스, 유튜브 바로 시청. 3시간 배터리.'"
+      "current_value": "Meet the LG gram Pro 17-inch laptop.",
+      "recommendation": "Description is too short. Add key benefits and specs. Example: 'LG gram Pro 17-inch laptop with Intel Core Ultra, OLED display, and long battery life in a 1.35kg body.'"
     },
     {
       "id": "h1_tag",
-      "name": "H1 태그",
-      "description": "페이지당 1개, 주요 키워드 포함",
+      "name": "H1 Tag",
+      "description": "Single H1 with main keyword",
       "status": "pass",
-      "current_value": "LG 스탠바이미 StanbyME",
+      "current_value": "LG gram Pro 17-inch Laptop",
       "recommendation": null
     },
     {
       "id": "image_alt",
-      "name": "이미지 Alt 텍스트",
-      "description": "모든 이미지에 설명적 alt 텍스트",
+      "name": "Image Alt Text",
+      "description": "All images should have descriptive alt text",
       "status": "fail",
-      "current_value": "3/8 이미지에 alt 텍스트 누락",
-      "recommendation": "누락된 이미지에 alt 텍스트를 추가하세요: hero-image.png, detail-3.png, lifestyle-2.png"
+      "current_value": "4/12 images missing alt text",
+      "recommendation": "Add alt text to: hero-1.png, spec-2.png, lifestyle-3.png, support-1.png"
     },
     {
       "id": "keyword_density",
-      "name": "키워드 밀도",
-      "description": "주요 키워드 1-2% 비율",
+      "name": "Keyword Density",
+      "description": "Primary keyword within 1-2%",
       "status": "pass",
-      "current_value": "'스탠바이미' 1.4%, '이동식 모니터' 0.8%",
+      "current_value": "'gram Pro' 1.2%, '17-inch laptop' 0.9%",
       "recommendation": null
     },
     {
       "id": "content_length",
-      "name": "콘텐츠 길이",
-      "description": "최소 300단어 이상",
+      "name": "Content Length",
+      "description": "Minimum 300 words",
       "status": "pass",
-      "current_value": "542 단어",
+      "current_value": "820 words",
       "recommendation": null
     }
   ],

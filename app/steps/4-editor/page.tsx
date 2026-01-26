@@ -68,13 +68,13 @@ export default function Step4Page() {
           <VersionHistory onSelectVersion={handleVersionSelect} />
         </div>
         <div className="flex flex-col gap-3 lg:col-span-7">
+          <EditorToolbar onToolClick={handleToolClick} />
           <EditorCanvas
             scenario={selectedScenario}
             components={outlineComponents}
             selectedId={selectedComponentId}
             onSelectComponent={setSelectedComponentId}
           />
-          <EditorToolbar onToolClick={handleToolClick} />
         </div>
         <div className="lg:col-span-3">
           <AIChat selectedComponent={selectedComponent} />

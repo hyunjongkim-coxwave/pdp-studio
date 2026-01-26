@@ -44,7 +44,7 @@ export default function KeywordTags({ keywords, onAdd, onRemove }: KeywordTagsPr
         ))}
       </div>
       <input
-        className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        className="w-full rounded-md border border-gray-200 px-3 py-2 text-xs text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         placeholder="키워드 입력 후 Enter"
         value={input}
         onChange={(event) => setInput(event.target.value)}

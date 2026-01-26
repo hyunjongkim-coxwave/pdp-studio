@@ -17,6 +17,7 @@ export default function Step2Page() {
   const { components, loading: componentsLoading } = useComponents();
 
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [selectedMarketIds, setSelectedMarketIds] = useState<string[]>([]);
 
   useEffect(() => {
@@ -24,13 +25,6 @@ export default function Step2Page() {
       router.replace("/steps/1-product");
     }
   }, [router, selectedScenario]);
-
-  const filteredMarkets = useMemo(() => {
-    if (!selectedRegion) {
-      return markets;
-    }
-    return markets.filter((market) => market.region === selectedRegion);
-  }, [markets, selectedRegion]);
 
   const selectedMarketObjects = useMemo(() => {
     return markets.filter((market) => selectedMarketIds.includes(market.id));
@@ -43,10 +37,10 @@ export default function Step2Page() {
   };
 
   const handleSelectAll = () => {
-    if (selectedMarketIds.length === filteredMarkets.length) {
+    if (selectedMarketIds.length === markets.length) {
       setSelectedMarketIds([]);
     } else {
-      setSelectedMarketIds(filteredMarkets.map((market) => market.id));
+      setSelectedMarketIds(markets.map((market) => market.id));
     }
   };
 
@@ -65,7 +59,7 @@ export default function Step2Page() {
 
   const handleRegionChange = (regionId: string | null) => {
     setSelectedRegion(regionId);
-    setSelectedMarketIds([]);
+    setSelectedCountry(null);
   };
 
   const isReady = !marketsLoading && !componentsLoading && Boolean(selectedScenario);
@@ -111,9 +105,11 @@ export default function Step2Page() {
             regions={regions}
             selectedRegion={selectedRegion}
             onSelectRegion={handleRegionChange}
+            selectedCountry={selectedCountry}
+            onSelectCountry={setSelectedCountry}
           />
           <MarketSelector
-            markets={filteredMarkets}
+            markets={markets}
             selectedMarketIds={selectedMarketIds}
             onToggleMarket={handleToggleMarket}
             onSelectAll={handleSelectAll}
