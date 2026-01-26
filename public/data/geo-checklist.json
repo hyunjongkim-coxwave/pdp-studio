@@ -1,0 +1,51 @@
+{
+  "checklist": [
+    {
+      "id": "entity_mention",
+      "name": "브랜드/제품 엔티티 명시",
+      "description": "LLM이 인식할 수 있는 명확한 엔티티 정보",
+      "status": "pass",
+      "current_value": "LG Electronics, StanbyME, 스탠바이미 명시됨",
+      "recommendation": null
+    },
+    {
+      "id": "structured_specs",
+      "name": "구조화된 스펙 정보",
+      "description": "LLM이 파싱 가능한 형태의 스펙 테이블",
+      "status": "pass",
+      "current_value": "스펙 테이블 구조화 완료",
+      "recommendation": null
+    },
+    {
+      "id": "qa_format",
+      "name": "Q&A 형식 콘텐츠",
+      "description": "자연어 질문-답변 형태의 FAQ",
+      "status": "warning",
+      "current_value": "FAQ 섹션 있으나 3개 항목만 존재",
+      "recommendation": "자주 검색되는 질문 5개 이상 추가 권장: '배터리 지속시간', '벽걸이 가능 여부', 'USB 연결 방법' 등"
+    },
+    {
+      "id": "comparison_info",
+      "name": "비교 정보",
+      "description": "경쟁 제품 또는 시리즈 내 비교 정보",
+      "status": "fail",
+      "current_value": "비교 정보 없음",
+      "recommendation": "스탠바이미 Go vs 스탠바이미 2세대 비교 테이블 추가"
+    },
+    {
+      "id": "use_case_scenarios",
+      "name": "사용 시나리오",
+      "description": "구체적인 사용 상황 서술",
+      "status": "pass",
+      "current_value": "주방, 침실, 캠핑 시나리오 포함",
+      "recommendation": null
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "pass": 3,
+    "warning": 1,
+    "fail": 1,
+    "score": 70
+  }
+}

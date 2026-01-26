@@ -1,0 +1,79 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario-01",
+      "product": {
+        "sku": "SKU-DEMO-001",
+        "name": "제품명 (추후 입력)",
+        "category": "가전/전자",
+        "thumbnail": "/assets/scenarios/scenario-01/thumbnail.png"
+      },
+      "original_components": ["reviews", "key_features", "lineup"],
+      "original_pdp_image": "/assets/scenarios/scenario-01/original/pdp-full.png",
+      "component_images": {
+        "original": {
+          "reviews": "/assets/scenarios/scenario-01/original/comp-reviews.png",
+          "key_features": "/assets/scenarios/scenario-01/original/comp-usp.png",
+          "lineup": "/assets/scenarios/scenario-01/original/comp-lineup.png"
+        },
+        "generated": {
+          "warranty": "/assets/scenarios/scenario-01/generated/comp-warranty.png",
+          "shipping": "/assets/scenarios/scenario-01/generated/comp-shipping.png",
+          "faq": "/assets/scenarios/scenario-01/generated/comp-faq.png"
+        }
+      },
+      "final_pdp_image": "/assets/scenarios/scenario-01/generated/pdp-final.png",
+      "recommended_markets": ["ebay_de", "otto"]
+    },
+    {
+      "id": "scenario-02",
+      "product": {
+        "sku": "SKU-DEMO-002",
+        "name": "제품명 (추후 입력)",
+        "category": "가전/전자",
+        "thumbnail": "/assets/scenarios/scenario-02/thumbnail.png"
+      },
+      "original_components": ["hero", "specs_table"],
+      "original_pdp_image": "/assets/scenarios/scenario-02/original/pdp-full.png",
+      "component_images": {
+        "original": {
+          "hero": "/assets/scenarios/scenario-02/original/comp-hero.png",
+          "specs_table": "/assets/scenarios/scenario-02/original/comp-specs.png"
+        },
+        "generated": {
+          "key_features": "/assets/scenarios/scenario-02/generated/comp-key-features.png",
+          "whats_in_box": "/assets/scenarios/scenario-02/generated/comp-whats-in-box.png",
+          "legal": "/assets/scenarios/scenario-02/generated/comp-legal.png"
+        }
+      },
+      "final_pdp_image": "/assets/scenarios/scenario-02/generated/pdp-final.png",
+      "recommended_markets": ["lazada", "shopee"]
+    },
+    {
+      "id": "scenario-03",
+      "product": {
+        "sku": "SKU-DEMO-003",
+        "name": "제품명 (추후 입력)",
+        "category": "가전/전자",
+        "thumbnail": "/assets/scenarios/scenario-03/thumbnail.png"
+      },
+      "original_components": ["hero", "key_features"],
+      "original_pdp_image": "/assets/scenarios/scenario-03/original/pdp-full.png",
+      "component_images": {
+        "original": {
+          "hero": "/assets/scenarios/scenario-03/original/comp-hero.png",
+          "key_features": "/assets/scenarios/scenario-03/original/comp-key-features.png"
+        },
+        "generated": {
+          "specs_table": "/assets/scenarios/scenario-03/generated/comp-specs.png",
+          "warranty": "/assets/scenarios/scenario-03/generated/comp-warranty.png",
+          "shipping": "/assets/scenarios/scenario-03/generated/comp-shipping.png",
+          "legal": "/assets/scenarios/scenario-03/generated/comp-legal.png",
+          "faq": "/assets/scenarios/scenario-03/generated/comp-faq.png"
+        }
+      },
+      "final_pdp_image": "/assets/scenarios/scenario-03/generated/pdp-final.png",
+      "recommended_markets": ["all"]
+    }
+  ]
+}

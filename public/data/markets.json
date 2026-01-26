@@ -1,0 +1,249 @@
+{
+  "regions": [
+    { "id": "global", "name": "Global General" },
+    { "id": "sea", "name": "Southeast Asia" },
+    { "id": "eu", "name": "Europe" },
+    { "id": "latam", "name": "Latin America" },
+    { "id": "india", "name": "India" },
+    { "id": "japan", "name": "Japan" }
+  ],
+  "markets": [
+    {
+      "id": "tiktok",
+      "name": "TikTok Shop",
+      "region": "global",
+      "logo": "/assets/logos/tiktok.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "required", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "optional", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "optional", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "lazada",
+      "name": "Lazada",
+      "region": "sea",
+      "logo": "/assets/logos/lazada.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "required", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "required", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "strongly_recommended", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "optional", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "shopee",
+      "name": "Shopee",
+      "region": "sea",
+      "logo": "/assets/logos/shopee.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "strongly_recommended", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "optional", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "mercado_libre",
+      "name": "Mercado Libre",
+      "region": "latam",
+      "logo": "/assets/logos/mercado-libre.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "required", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "region": "india",
+      "logo": "/assets/logos/flipkart.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "required", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "rakuten",
+      "name": "Rakuten",
+      "region": "japan",
+      "logo": "/assets/logos/rakuten.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "required", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "nocnoc",
+      "name": "Nocnoc",
+      "region": "sea",
+      "logo": "/assets/logos/nocnoc.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "strongly_recommended", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "makro",
+      "name": "Makro Marketplace",
+      "region": "sea",
+      "logo": "/assets/logos/makro.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "strongly_recommended", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "region": "global",
+      "logo": "/assets/logos/ebay.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "strongly_recommended", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ],
+      "regional_overrides": {
+        "de": {
+          "warranty": "required",
+          "shipping": "strongly_recommended",
+          "faq": "strongly_recommended"
+        }
+      }
+    },
+    {
+      "id": "otto",
+      "name": "OTTO",
+      "region": "eu",
+      "logo": "/assets/logos/otto.png",
+      "rules": [
+        { "component_id": "hero", "required_level": "required", "order": 1 },
+        { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },
+        { "component_id": "detail_shots", "required_level": "strongly_recommended", "order": 3 },
+        { "component_id": "lifestyle", "required_level": "strongly_recommended", "order": 4 },
+        { "component_id": "specs_table", "required_level": "required", "order": 5 },
+        { "component_id": "whats_in_box", "required_level": "strongly_recommended", "order": 6 },
+        { "component_id": "warranty", "required_level": "required", "order": 7 },
+        { "component_id": "shipping", "required_level": "strongly_recommended", "order": 8 },
+        { "component_id": "faq", "required_level": "optional", "order": 9 },
+        { "component_id": "legal", "required_level": "required", "order": 10 },
+        { "component_id": "reviews", "required_level": "optional", "order": 11 },
+        { "component_id": "lineup", "required_level": "optional", "order": 12 },
+        { "component_id": "brand_story", "required_level": "optional", "order": 13 },
+        { "component_id": "how_to", "required_level": "optional", "order": 7 },
+        { "component_id": "video", "required_level": "optional", "order": 14 }
+      ]
+    }
+  ]
+}

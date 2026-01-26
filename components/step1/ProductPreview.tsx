@@ -1,0 +1,46 @@
+"use client";
+
+import type { Scenario } from "@/lib/types";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
+
+interface ProductPreviewProps {
+  scenario: Scenario | null;
+}
+
+export default function ProductPreview({ scenario }: ProductPreviewProps) {
+  if (!scenario) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white p-6 text-center">
+        <p className="text-sm text-gray-500">제품을 선택하세요.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full flex-col rounded-lg border border-gray-200 bg-white p-4">
+      <h2 className="text-sm font-semibold text-gray-800">원본 D2C PDP 미리보기</h2>
+      <div className="mt-3 h-[420px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
+        <ImageWithFallback
+          src={scenario.original_pdp_image}
+          alt={`${scenario.product.name} PDP`}
+          fallbackType="pdp-full"
+          status="original"
+          className="w-full rounded-md object-cover"
+        />
+      </div>
+      <div className="mt-4">
+        <p className="text-xs font-semibold text-gray-500">분석된 컴포넌트</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {scenario.original_components.map((component) => (
+            <span
+              key={component}
+              className="rounded-full border border-gray-200 bg-gray-100 px-2.5 py-1 text-xs text-gray-600"
+            >
+              {component}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

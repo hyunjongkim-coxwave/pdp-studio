@@ -1,0 +1,34 @@
+{
+  "risks": [
+    {
+      "id": "risk-01",
+      "severity": "high",
+      "original_text": "업계 최고의 화질을 자랑합니다",
+      "issue": "최상급 표현 ('최고') 사용 - 입증 불가 시 과대광고",
+      "recommendation": "프리미엄 화질을 제공합니다",
+      "regulation": "표시광고법 제3조"
+    },
+    {
+      "id": "risk-02",
+      "severity": "medium",
+      "original_text": "100% 안전한 제품",
+      "issue": "절대적 안전성 주장 - 어떤 제품도 100% 안전 보장 불가",
+      "recommendation": "안전 인증을 획득한 제품입니다 (KC 인증 번호: XXX)",
+      "regulation": "전기용품안전관리법"
+    },
+    {
+      "id": "risk-03",
+      "severity": "low",
+      "original_text": "경쟁사 대비 50% 더 선명한 화면",
+      "issue": "비교 광고 시 구체적 근거 필요",
+      "recommendation": "특정 테스트 조건과 비교 대상 명시 필요, 또는 문구 삭제 권장",
+      "regulation": "표시광고법 시행령 제3조"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  }
+}
