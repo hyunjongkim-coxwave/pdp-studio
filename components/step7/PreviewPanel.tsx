@@ -1,0 +1,101 @@
+"use client";
+
+import { useState } from "react";
+import { Download, Link, Mail } from "lucide-react";
+import type { Market, Scenario } from "@/lib/types";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
+import Button from "@/components/common/Button";
+import { useToast } from "@/hooks/useToast";
+
+interface PreviewPanelProps {
+  scenario: Scenario;
+  markets: Market[];
+}
+
+export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
+  const { addToast } = useToast();
+  const [uploading, setUploading] = useState<Record<string, boolean>>({});
+
+  const handleCopyLink = () => {
+    if (typeof window !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      addToast("클립보드에 복사되었습니다.", "success");
+    } else {
+      addToast("복사 기능을 사용할 수 없습니다.", "warning");
+    }
+  };
+
+  const handleEmailShare = () => {
+    if (typeof window !== "undefined") {
+      window.location.href = `mailto:?subject=${encodeURIComponent(
+        "PDP Asset Generator Preview"
+      )}&body=${encodeURIComponent("생성된 PDP를 확인해주세요.")}`;
+    }
+  };
+
+  const handleUpload = (marketId: string) => {
+    setUploading((prev) => ({ ...prev, [marketId]: true }));
+    setTimeout(() => {
+      setUploading((prev) => ({ ...prev, [marketId]: false }));
+      addToast("업로드가 완료되었습니다.", "success");
+    }, 1200);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <h2 className="text-sm font-semibold text-gray-800">최종 미리보기</h2>
+        <div className="mt-3 rounded-lg border border-gray-100 bg-gray-50 p-4">
+          <ImageWithFallback
+            src={scenario.final_pdp_image}
+            alt="최종 PDP"
+            fallbackType="pdp-full"
+            status="generated"
+            className="w-full rounded-md object-cover"
+          />
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <h3 className="text-sm font-semibold text-gray-800">공유 및 내보내기</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" onClick={handleCopyLink}>
+            <Link className="mr-2 h-4 w-4" /> 링크 복사
+          </Button>
+          <Button variant="secondary" size="sm" onClick={handleEmailShare}>
+            <Mail className="mr-2 h-4 w-4" /> 이메일 공유
+          </Button>
+          <a
+            className="inline-flex items-center rounded-md bg-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-300"
+            href={scenario.final_pdp_image}
+            download
+          >
+            <Download className="mr-2 h-4 w-4" /> 이미지 다운로드
+          </a>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <h3 className="text-sm font-semibold text-gray-800">타겟 마켓 업로드</h3>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {markets.length === 0 && (
+            <p className="text-sm text-gray-500">선택된 마켓이 없습니다.</p>
+          )}
+          {markets.map((market) => (
+            <div key={market.id} className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2">
+              <span className="text-sm text-gray-700">{market.name}</span>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => handleUpload(market.id)}
+                disabled={uploading[market.id]}
+              >
+                {uploading[market.id] ? "업로드 중..." : "업로드"}
+              </Button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

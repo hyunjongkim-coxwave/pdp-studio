@@ -15,6 +15,8 @@ interface StepLayoutProps {
   onPrev?: () => void;
   onNext?: () => void;
   nextLabel?: string;
+  hidePrev?: boolean;
+  hideNext?: boolean;
 }
 
 export default function StepLayout({
@@ -26,6 +28,8 @@ export default function StepLayout({
   onPrev,
   onNext,
   nextLabel,
+  hidePrev,
+  hideNext,
 }: StepLayoutProps) {
   const router = useRouter();
   const currentIndex = steps.findIndex((step) => step.number === currentStep);
@@ -48,6 +52,8 @@ export default function StepLayout({
         canPrev={resolvedCanPrev}
         canNext={resolvedCanNext}
         nextLabel={nextLabel}
+        hidePrev={hidePrev}
+        hideNext={hideNext}
       />
     </div>
   );

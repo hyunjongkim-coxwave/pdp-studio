@@ -40,42 +40,42 @@
 - [x] Step 1 페이지 통합
 
 ### Step 2: 3rd Party 지정
-- [ ] `RegionSelector.tsx`
-- [ ] `MarketSelector.tsx`
-- [ ] `MarketRequirements.tsx`
-- [ ] `mergeRequirements.ts`
-- [ ] Step 2 페이지 통합
+- [x] `RegionSelector.tsx`
+- [x] `MarketSelector.tsx`
+- [x] `MarketRequirements.tsx`
+- [x] `mergeRequirements.ts`
+- [x] Step 2 페이지 통합
 
 ### Step 3: 아웃라인 구성
-- [ ] `OutlineBuilder.tsx`
-- [ ] `ComponentCard.tsx`
+- [x] `OutlineBuilder.tsx`
+- [x] `ComponentCard.tsx`
 - [ ] `GapAnalysis.tsx`
-- [ ] `PromptInput.tsx`
-- [ ] Step 3 페이지 통합
+- [x] `PromptInput.tsx`
+- [x] Step 3 페이지 통합
 
 ## Phase 5: Step 4-7 구현
 
 ### Step 4: 콘텐츠 수정 (에디터)
-- [ ] `EditorCanvas.tsx`
-- [ ] `BirdEyeView.tsx`
-- [ ] `AIChat.tsx`
-- [ ] `VersionHistory.tsx`
-- [ ] `EditorToolbar.tsx`
-- [ ] Step 4 페이지 통합
+- [x] `EditorCanvas.tsx`
+- [x] `BirdEyeView.tsx`
+- [x] `AIChat.tsx`
+- [x] `VersionHistory.tsx`
+- [x] `EditorToolbar.tsx`
+- [x] Step 4 페이지 통합
 
 ### Step 5: SEO/GEO 검토
-- [ ] `SEOChecklist.tsx`
-- [ ] `GEOChecklist.tsx`
-- [ ] Step 5 페이지 통합
+- [x] `SEOChecklist.tsx`
+- [x] `GEOChecklist.tsx`
+- [x] Step 5 페이지 통합
 
 ### Step 6: 법무 검토
-- [ ] `LegalRiskList.tsx`
-- [ ] Step 6 페이지 통합
+- [x] `LegalRiskList.tsx`
+- [x] Step 6 페이지 통합
 
 ### Step 7: Preview 및 업로드
-- [ ] `PreviewPanel.tsx`
-- [ ] `CMSUploader.tsx`
-- [ ] Step 7 페이지 통합
+- [x] `PreviewPanel.tsx`
+- [x] `CMSUploader.tsx`
+- [x] Step 7 페이지 통합
 
 ## Phase 6: 폴리싱
 

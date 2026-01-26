@@ -82,11 +82,15 @@ export interface LegalRisk {
 
 // 워크플로우 상태 타입
 export interface OutlineComponent {
-  component_id: string;
-  order: number;
+  id: string;
+  name: string;
+  nameKo: string;
+  level: 'required' | 'strongly_recommended' | 'optional';
   status: 'original' | 'generated' | 'missing';
-  prompt?: string;
-  keywords?: string[];
+  order: number;
+  prompt: string;
+  keywords: string[];
+  imageUrl?: string;
 }
 
 export interface WorkflowState {

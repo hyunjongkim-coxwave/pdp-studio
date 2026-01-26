@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import StepLayout from "@/components/layout/StepLayout";
+import OutlineBuilder from "@/components/step3/OutlineBuilder";
+import AddComponentModal from "@/components/step3/AddComponentModal";
+import Button from "@/components/common/Button";
+import { useWorkflow } from "@/hooks/useWorkflow";
+import { useComponents } from "@/hooks/useComponents";
+import { mergeMarketRequirements } from "@/lib/mergeRequirements";
+import type { OutlineComponent } from "@/lib/types";
+
+export default function Step3Page() {
+  const router = useRouter();
+  const { selectedScenario, selectedMarkets, setOutlineComponents, setStep } =
+    useWorkflow();
+  const { components: componentsMaster, loading } = useComponents();
+
+  const [outline, setOutline] = useState<OutlineComponent[]>([]);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  useEffect(() => {
+    if (!selectedScenario || selectedMarkets.length === 0 || componentsMaster.length === 0) {
+      return;
+    }
+
+    const merged = mergeMarketRequirements(
+      selectedMarkets,
+      selectedScenario.original_components,
+      componentsMaster
+    );
+
+    const allRequirements = [
+      ...merged.required,
+      ...merged.stronglyRecommended,
+      ...merged.optional,
+    ];
+
+    const initialOutline: OutlineComponent[] = allRequirements.map((req, index) => ({
+      id: req.componentId,
+      name: req.componentName,
+      nameKo: req.componentNameKo,
+      level: req.level,
+      status: req.missingFromOriginal ? "missing" : "original",
+      order: index + 1,
+      prompt: "",
+      keywords: [],
+      imageUrl: req.missingFromOriginal
+        ? undefined
+        : selectedScenario.component_images.original[req.componentId],
+    }));
+
+    setOutline(initialOutline);
+  }, [selectedScenario, selectedMarkets, componentsMaster]);
+
+  const handleReorder = (newOutline: OutlineComponent[]) => {
+    setOutline(newOutline.map((component, index) => ({ ...component, order: index + 1 })));
+  };
+
+  const handleUpdateComponent = (id: string, updates: Partial<OutlineComponent>) => {
+    setOutline((prev) => prev.map((item) => (item.id === id ? { ...item, ...updates } : item)));
+  };
+
+  const handleRemoveComponent = (id: string) => {
+    setOutline((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleAddComponent = (componentId: string) => {
+    const component = componentsMaster.find((item) => item.id === componentId);
+    if (!component || !selectedScenario) {
+      return;
+    }
+
+    const isOriginal = selectedScenario.original_components.includes(component.id);
+
+    const newComponent: OutlineComponent = {
+      id: component.id,
+      name: component.name,
+      nameKo: component.name_ko,
+      level: "optional",
+      status: isOriginal ? "original" : "missing",
+      order: outline.length + 1,
+      prompt: "",
+      keywords: [],
+      imageUrl: isOriginal
+        ? selectedScenario.component_images.original[component.id]
+        : undefined,
+    };
+
+    setOutline((prev) => [...prev, newComponent]);
+    setIsAddModalOpen(false);
+  };
+
+  const handleGenerate = () => {
+    if (outline.length === 0) {
+      return;
+    }
+    setIsGenerating(true);
+    const snapshot = [...outline];
+    setTimeout(() => {
+      setOutlineComponents(snapshot);
+      setStep(4);
+      router.push("/steps/4-editor");
+    }, 2000);
+  };
+
+  const availableComponents = useMemo(() => {
+    const usedIds = new Set(outline.map((item) => item.id));
+    return componentsMaster.filter((component) => !usedIds.has(component.id));
+  }, [outline, componentsMaster]);
+
+  const handlePrev = () => {
+    router.push("/steps/2-market");
+  };
+
+  if (!selectedScenario) {
+    router.replace("/steps/1-product");
+    return null;
+  }
+
+  if (selectedMarkets.length === 0) {
+    router.replace("/steps/2-market");
+    return null;
+  }
+
+  if (loading) {
+    return (
+      <StepLayout currentStep={3} completedSteps={[1, 2]} onPrev={handlePrev} canPrev>
+        <p className="text-sm text-gray-500">로딩 중...</p>
+      </StepLayout>
+    );
+  }
+
+  return (
+    <StepLayout
+      currentStep={3}
+      completedSteps={[1, 2]}
+      onPrev={handlePrev}
+      canPrev
+      hideNext
+    >
+      <div className="mb-6">
+        <h1 className="text-2xl font-semibold">Step 3: PDP 아웃라인 구성</h1>
+        <p className="mt-2 text-sm text-gray-600">
+          컴포넌트 순서를 조정하고 프롬프트/키워드를 입력하세요.
+        </p>
+      </div>
+      <div className="space-y-6">
+        <OutlineBuilder
+          components={outline}
+          onReorder={handleReorder}
+          onUpdateComponent={handleUpdateComponent}
+          onRemoveComponent={handleRemoveComponent}
+          onAddComponent={() => setIsAddModalOpen(true)}
+        />
+        <div className="flex justify-end">
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={handleGenerate}
+            disabled={isGenerating || outline.length === 0}
+          >
+            {isGenerating ? "생성 중..." : "AI 생성하기 →"}
+          </Button>
+        </div>
+      </div>
+      <AddComponentModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        availableComponents={availableComponents}
+        onAdd={handleAddComponent}
+      />
+    </StepLayout>
+  );
+}

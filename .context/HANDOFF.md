@@ -7,6 +7,62 @@
 ### 2026-01-26 | Codex
 
 **완료한 작업:**
+- Step 5 SEO/GEO 탭 및 체크리스트 UI 구현
+- Step 6 법무 검토 UI 구현 (수정/무시 토스트, 모달)
+- Step 7 Preview/CMS 탭 및 공유/업로드 UI 구현
+
+**다음 작업:**
+- 전체 플로우 테스트 및 Step 5~7 동작 확인
+- GapAnalysis 컴포넌트 구현 여부 결정
+
+**주의사항:**
+- Step 5/6/7은 목업 동작이며 실제 수정/업로드는 토스트로만 처리
+
+### 2026-01-26 | Codex
+
+**완료한 작업:**
+- Step 4 UI 컴포넌트 구현 (BirdEyeView, EditorCanvas, AIChat, VersionHistory, EditorToolbar)
+- Step 4 페이지 통합 및 토스트 동작 연결
+
+**다음 작업:**
+- Step 5 SEO/GEO 검토 화면 구현
+
+**주의사항:**
+- Step 4의 채팅/툴바/버전 기능은 모두 토스트만 표시하는 목업
+
+### 2026-01-26 | Codex
+
+**완료한 작업:**
+- Step 3 컴포넌트 구현 (ComponentCard, OutlineBuilder, AddComponentModal, PromptInput, KeywordTags)
+- Step 3 페이지 통합 및 아웃라인 자동 생성 로직 연결
+- StepLayout에 hideNext 옵션 추가
+- OutlineComponent 타입 확장
+
+**다음 작업:**
+- Step 4 에디터 화면 구현
+- GapAnalysis 컴포넌트 설계 필요
+
+**주의사항:**
+- Step 3에서 AI 생성하기 클릭 시 2초 후 Step 4로 이동
+
+### 2026-01-26 | Codex
+
+**완료한 작업:**
+- Step 2 컴포넌트 구현 (RegionSelector, MarketSelector, MarketRequirements)
+- 마켓 요구사항 머지 로직 추가 (`lib/mergeRequirements.ts`)
+- 마켓/컴포넌트 데이터 훅 추가 (`hooks/useMarkets.ts`, `hooks/useComponents.ts`)
+- Step 2 페이지 통합 및 라우팅 연결 (`/steps/3-outline`)
+
+**다음 작업:**
+- Step 3 컴포넌트/페이지 구현
+- Step 2 요구사항 UI 세부 스타일 조정 (필요 시)
+
+**주의사항:**
+- Step 2는 선택 시나리오가 없으면 Step 1으로 리다이렉트
+
+### 2026-01-26 | Codex
+
+**완료한 작업:**
 - Step 1 컴포넌트 구현 (ProductSearch, ProductPreview, ContentTypeSelector)
 - 시나리오 데이터 로딩 유틸 및 훅 추가 (`lib/data.ts`, `hooks/useScenarios.ts`)
 - Step 1 페이지 통합 및 라우팅 연결 (`/steps/2-market`)
