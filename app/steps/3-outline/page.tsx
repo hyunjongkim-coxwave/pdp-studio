@@ -38,19 +38,54 @@ export default function Step3Page() {
       ...merged.optional,
     ];
 
-    const initialOutline: OutlineComponent[] = allRequirements.map((req, index) => ({
-      id: req.componentId,
-      name: req.componentName,
-      nameKo: req.componentNameKo,
-      level: req.level,
-      status: req.missingFromOriginal ? "missing" : "original",
-      order: index + 1,
-      prompt: "",
-      keywords: [],
-      imageUrl: req.missingFromOriginal
-        ? undefined
-        : selectedScenario.component_images.original[req.componentId],
-    }));
+    // 핵심 특징(key_features)을 5개로 확장 (1-3-features ~ 1-7-features)
+    const keyFeatureImages = [
+      "/assets/scenarios/scenario-04/original/1-3-features.png",
+      "/assets/scenarios/scenario-04/original/1-4-features.png",
+      "/assets/scenarios/scenario-04/original/1-5-features.png",
+      "/assets/scenarios/scenario-04/original/1-6-features.png",
+      "/assets/scenarios/scenario-04/original/1-7-features.png",
+    ];
+
+    const expandedRequirements: typeof allRequirements = [];
+    allRequirements.forEach((req) => {
+      if (req.componentId === "key_features") {
+        // 핵심 특징 1~5 로 확장
+        for (let i = 1; i <= 5; i++) {
+          expandedRequirements.push({
+            ...req,
+            componentId: `key_features_${i}`,
+            componentName: `Key Features ${i}`,
+            componentNameKo: `핵심 특징 ${i}`,
+          });
+        }
+      } else {
+        expandedRequirements.push(req);
+      }
+    });
+
+    const initialOutline: OutlineComponent[] = expandedRequirements.map((req, index) => {
+      // 핵심 특징의 경우 scenario-04 이미지 사용
+      let imageUrl: string | undefined;
+      if (req.componentId.startsWith("key_features_")) {
+        const featureIndex = parseInt(req.componentId.replace("key_features_", ""), 10) - 1;
+        imageUrl = keyFeatureImages[featureIndex];
+      } else if (!req.missingFromOriginal) {
+        imageUrl = selectedScenario.component_images.original[req.componentId];
+      }
+
+      return {
+        id: req.componentId,
+        name: req.componentName,
+        nameKo: req.componentNameKo,
+        level: req.level,
+        status: req.missingFromOriginal ? "missing" : "original",
+        order: index + 1,
+        prompt: "",
+        keywords: [],
+        imageUrl,
+      };
+    });
 
     setOutline(initialOutline);
   }, [selectedScenario, selectedMarkets, componentsMaster]);

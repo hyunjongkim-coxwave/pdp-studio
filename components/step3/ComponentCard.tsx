@@ -106,21 +106,25 @@ export default function ComponentCard({
         </button>
       </div>
 
-      <div className="mt-4 space-y-3">
-        <ImageWithFallback
-          src={component.imageUrl || ""}
-          alt={component.nameKo}
-          fallbackType="component"
-          componentName={component.nameKo}
-          status={component.status}
-          className="h-72 w-full rounded-md object-cover"
-        />
-        <div className="space-y-2">
+      <div className="mt-4 flex gap-4">
+        {/* 이미지 영역: 60% */}
+        <div className="w-[60%] shrink-0">
+          <ImageWithFallback
+            src={component.imageUrl || ""}
+            alt={component.nameKo}
+            fallbackType="component"
+            componentName={component.nameKo}
+            status={component.status}
+            className="aspect-[4/3] w-full rounded-md object-cover"
+          />
+        </div>
+        {/* 입력 영역: 40% */}
+        <div className="flex-1 space-y-3">
           <PromptInput
             value={component.prompt}
             onChange={(value) => onUpdatePrompt(component.id, value)}
             placeholder="프롬프트를 입력하세요"
-            rows={2}
+            rows={3}
           />
           <KeywordTags
             keywords={component.keywords}

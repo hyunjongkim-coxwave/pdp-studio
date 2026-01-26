@@ -40,7 +40,7 @@ export default function ProductPreview({ scenario, isLoading }: ProductPreviewPr
   return (
     <div className="flex h-full flex-col rounded-lg border border-gray-200 bg-white p-4">
       <h2 className="text-sm font-semibold text-gray-800">원본 D2C PDP 미리보기</h2>
-      <div className="mt-3 h-[520px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
+      <div className="mt-3 h-[780px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
         <div className="space-y-3">
           {originalImages.map((image) => (
             <ImageWithFallback

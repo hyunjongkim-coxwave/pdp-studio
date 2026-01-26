@@ -104,11 +104,14 @@ export default function ProductSearch({
       <div className="mt-6">
         <p className="text-xs font-semibold text-gray-500">검색 결과</p>
         <div className="mt-3 space-y-3">
-          {loading && <p className="text-sm text-gray-500">불러오는 중...</p>}
-          {!loading && filteredScenarios.length === 0 && (
+          {!searchTerm && (
+            <p className="text-sm text-gray-500">제품명 또는 SKU를 검색해주세요.</p>
+          )}
+          {searchTerm && loading && <p className="text-sm text-gray-500">불러오는 중...</p>}
+          {searchTerm && !loading && filteredScenarios.length === 0 && (
             <p className="text-sm text-gray-500">검색 결과가 없습니다.</p>
           )}
-          {filteredScenarios.map((scenario) => {
+          {searchTerm && filteredScenarios.map((scenario) => {
             const isSelected = scenario.id === selectedScenarioId;
             return (
               <button

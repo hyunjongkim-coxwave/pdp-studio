@@ -196,7 +196,7 @@
       "id": "ebay",
       "name": "eBay",
       "region": "global",
-      "logo": "/assets/logos/logo-ebay.avif",
+      "logo": "/assets/logos/logo-ebay.png",
       "rules": [
         { "component_id": "hero", "required_level": "required", "order": 1 },
         { "component_id": "key_features", "required_level": "strongly_recommended", "order": 2 },

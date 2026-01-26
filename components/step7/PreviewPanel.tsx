@@ -5,6 +5,7 @@ import { Download, Link, Mail } from "lucide-react";
 import type { Market, Scenario } from "@/lib/types";
 import ImageWithFallback from "@/components/common/ImageWithFallback";
 import Button from "@/components/common/Button";
+import Modal from "@/components/common/Modal";
 import { useToast } from "@/hooks/useToast";
 
 interface PreviewPanelProps {
@@ -15,6 +16,8 @@ interface PreviewPanelProps {
 export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
   const { addToast } = useToast();
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const [isEbayModalOpen, setIsEbayModalOpen] = useState(false);
+  const ebayListingUrl = "https://www.ebay.com/";
   const finalImages =
     scenario.final_pdp_images && scenario.final_pdp_images.length > 0
       ? scenario.final_pdp_images
@@ -41,7 +44,11 @@ export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
     setUploading((prev) => ({ ...prev, [marketId]: true }));
     setTimeout(() => {
       setUploading((prev) => ({ ...prev, [marketId]: false }));
-      addToast("업로드가 완료되었습니다.", "success");
+      if (marketId === "ebay") {
+        setIsEbayModalOpen(true);
+      } else {
+        addToast("업로드가 완료되었습니다.", "success");
+      }
     }, 1200);
   };
 
@@ -105,6 +112,29 @@ export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
           ))}
         </div>
       </div>
+
+      <Modal
+        isOpen={isEbayModalOpen}
+        onClose={() => setIsEbayModalOpen(false)}
+        title="eBay 업로드 완료"
+      >
+        <p className="text-sm text-gray-700">
+          eBay에 업로드가 완료되었습니다. 바로가기 링크를 확인하세요.
+        </p>
+        <div className="mt-4 flex justify-end gap-2">
+          <Button variant="ghost" size="sm" onClick={() => setIsEbayModalOpen(false)}>
+            닫기
+          </Button>
+          <a
+            href={ebayListingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-700"
+          >
+            링크 바로가기
+          </a>
+        </div>
+      </Modal>
     </div>
   );
 }

@@ -6,6 +6,29 @@
 
 ### 2026-01-26 | Codex
 
+**완료한 작업(상세):**
+- Step 1: 카테고리 옵션 확장(TV/Audio, Appliance, Heating&Cooling, Computing, Accessories), 검색 버튼/Enter 검색 추가, 미리보기 2초 로딩 후 표시, 분석된 컴포넌트 뱃지 확대
+- Step 2: 리전/국가 2depth 선택 추가(국기 포함), 리전 선택과 마켓 선택 독립화, 요구사항 UI를 카드형 3열로 개선, 원본 있음/없음 뱃지 표시
+- Step 3: 컴포넌트 카드 이미지 비중 확대(입력 영역 축소)
+- Step 4: 생성 이미지 스크롤 영역 고정 높이 + 섹션명 라벨 표기, 툴바 상단 배치
+- Step 5/6: LG gram Pro 기준 영문 문구로 SEO/GEO/법무 텍스트 교체
+- Step 7: eBay 업로드 시 완료 모달 + 링크 바로가기 추가
+- 로고 업데이트: `/public/assets/logos/logo-ebay.png` 반영(시장 로고 경로 정리)
+- 공통: Prev/Next 페이지 전환 시 2초 로딩 오버레이 표시, Step 1 미리보기 로딩 중 Next 비활성화
+- 추가 자료: `ebay-deutch/` 및 `public/ebay-deutch/`에 eBay 상세 섹션 이미지/설명 파일 추가됨
+- HTML 목업: `components/step4/ProductHTMLView.tsx` (ebay-deutch 이미지 사용)
+
+**다음 작업:**
+- 전체 플로우 테스트(1→7 이동, 전환 로딩/모달/토스트 확인)
+- 필요 시 시나리오4 컴포넌트 매핑과 라벨 보정
+- GapAnalysis 컴포넌트 구현 여부 결정
+
+**주의사항:**
+- Step 2 리전/국가 선택은 마켓 선택에 영향을 주지 않음
+- Step 7 eBay 링크는 현재 placeholder URL
+
+### 2026-01-26 | Codex
+
 **완료한 작업:**
 - Step 1 카테고리 확장, 검색 버튼/Enter 검색, 미리보기 2초 로딩, 컴포넌트 뱃지 확대
 - Step 2 리전/국가 2depth(국기 포함) 구성, 마켓 선택 독립화, 요구사항 카드형 UI + 원본 있음/없음 배지
