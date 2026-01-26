@@ -16,16 +16,26 @@ export default function EditorCanvas({
   selectedId,
   onSelectComponent,
 }: EditorCanvasProps) {
+  const finalImages =
+    scenario.final_pdp_images && scenario.final_pdp_images.length > 0
+      ? scenario.final_pdp_images
+      : [scenario.final_pdp_image];
+
   return (
     <div className="flex flex-1 flex-col rounded-lg border border-gray-200 bg-white">
       <div className="flex-1 overflow-y-auto p-4">
-        <ImageWithFallback
-          src={scenario.final_pdp_image}
-          alt={`${scenario.product.name} PDP`}
-          fallbackType="pdp-full"
-          status="generated"
-          className="w-full rounded-md object-cover"
-        />
+        <div className="space-y-3">
+          {finalImages.map((image) => (
+            <ImageWithFallback
+              key={image}
+              src={image}
+              alt={`${scenario.product.name} PDP`}
+              fallbackType="pdp-full"
+              status="generated"
+              className="w-full rounded-md object-cover"
+            />
+          ))}
+        </div>
         <div className="mt-4 space-y-3">
           {components.map((component) => (
             <button

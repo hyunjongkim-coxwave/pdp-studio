@@ -15,6 +15,10 @@ interface PreviewPanelProps {
 export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
   const { addToast } = useToast();
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const finalImages =
+    scenario.final_pdp_images && scenario.final_pdp_images.length > 0
+      ? scenario.final_pdp_images
+      : [scenario.final_pdp_image];
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
@@ -46,13 +50,18 @@ export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
       <div className="rounded-lg border border-gray-200 bg-white p-4">
         <h2 className="text-sm font-semibold text-gray-800">최종 미리보기</h2>
         <div className="mt-3 rounded-lg border border-gray-100 bg-gray-50 p-4">
-          <ImageWithFallback
-            src={scenario.final_pdp_image}
-            alt="최종 PDP"
-            fallbackType="pdp-full"
-            status="generated"
-            className="w-full rounded-md object-cover"
-          />
+          <div className="space-y-3">
+            {finalImages.map((image) => (
+              <ImageWithFallback
+                key={image}
+                src={image}
+                alt="최종 PDP"
+                fallbackType="pdp-full"
+                status="generated"
+                className="w-full rounded-md object-cover"
+              />
+            ))}
+          </div>
         </div>
       </div>
 

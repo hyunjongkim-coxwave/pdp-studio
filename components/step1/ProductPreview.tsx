@@ -16,17 +16,27 @@ export default function ProductPreview({ scenario }: ProductPreviewProps) {
     );
   }
 
+  const originalImages =
+    scenario.original_pdp_images && scenario.original_pdp_images.length > 0
+      ? scenario.original_pdp_images
+      : [scenario.original_pdp_image];
+
   return (
     <div className="flex h-full flex-col rounded-lg border border-gray-200 bg-white p-4">
       <h2 className="text-sm font-semibold text-gray-800">원본 D2C PDP 미리보기</h2>
       <div className="mt-3 h-[420px] overflow-y-auto rounded-lg border border-gray-100 bg-gray-50 p-3">
-        <ImageWithFallback
-          src={scenario.original_pdp_image}
-          alt={`${scenario.product.name} PDP`}
-          fallbackType="pdp-full"
-          status="original"
-          className="w-full rounded-md object-cover"
-        />
+        <div className="space-y-3">
+          {originalImages.map((image) => (
+            <ImageWithFallback
+              key={image}
+              src={image}
+              alt={`${scenario.product.name} PDP`}
+              fallbackType="pdp-full"
+              status="original"
+              className="w-full rounded-md object-cover"
+            />
+          ))}
+        </div>
       </div>
       <div className="mt-4">
         <p className="text-xs font-semibold text-gray-500">분석된 컴포넌트</p>

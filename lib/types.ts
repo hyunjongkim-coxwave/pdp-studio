@@ -40,11 +40,13 @@ export interface Scenario {
   };
   original_components: string[];
   original_pdp_image: string;
+  original_pdp_images?: string[];
   component_images: {
     original: Record<string, string>;
     generated: Record<string, string>;
   };
   final_pdp_image: string;
+  final_pdp_images?: string[];
   recommended_markets: string[];
 }
 

@@ -7,6 +7,19 @@
 ### 2026-01-26 | Codex
 
 **완료한 작업:**
+- LG D2C/Amazon 이미지 파일명 공백 제거 후 `/public/assets/scenarios/scenario-04/`로 복사
+- scenario-04 데이터 추가 (원본/생성 PDP 이미지 배열 지원)
+- Step 1/4/7 미리보기에서 여러 PDP 이미지 배열 렌더링
+
+**다음 작업:**
+- 새 시나리오 실제 동작 확인 (`/steps/1-product`에서 scenario-04 선택)
+
+**주의사항:**
+- `final_pdp_image`/`original_pdp_image`는 배열의 첫 이미지로 유지
+
+### 2026-01-26 | Codex
+
+**완료한 작업:**
 - Step 5 SEO/GEO 탭 및 체크리스트 UI 구현
 - Step 6 법무 검토 UI 구현 (수정/무시 토스트, 모달)
 - Step 7 Preview/CMS 탭 및 공유/업로드 UI 구현
