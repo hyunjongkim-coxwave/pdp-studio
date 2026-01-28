@@ -9,7 +9,7 @@ export default function ProductHTMLView() {
         <section className="relative bg-gradient-to-b from-[#1a1a1a] to-[#2d2d2d] px-8 py-12 text-white">
           <div className="text-center">
             <p className="mb-2 text-sm font-medium tracking-wider text-[#A50034]">LG gram Pro</p>
-            <h1 className="text-3xl font-bold">17" LG gram Pro Laptop</h1>
+            <h1 className="text-3xl font-bold">17&quot; LG gram Pro Laptop</h1>
             <p className="mt-2 text-gray-400">Model: 17Z90TR-E.AD88A1 | Obsidian Black</p>
           </div>
           <img
@@ -83,7 +83,7 @@ export default function ProductHTMLView() {
               <div className="p-4">
                 <h3 className="font-semibold text-gray-900">Ultra-Light 1.479kg</h3>
                 <p className="mt-1 text-sm text-gray-600">
-                  Remarkably light for a 17" laptop. Magnesium alloy body with
+                  Remarkably light for a 17&quot; laptop. Magnesium alloy body with
                   MIL-STD-810H military-grade durability certification.
                 </p>
               </div>
@@ -95,7 +95,7 @@ export default function ProductHTMLView() {
         <section className="bg-[#1a1a1a] px-8 py-12 text-white">
           <div className="flex flex-col items-center gap-8 md:flex-row">
             <div className="flex-1">
-              <h2 className="text-2xl font-bold">Stunning 17" WQXGA Display</h2>
+              <h2 className="text-2xl font-bold">Stunning 17&quot; WQXGA Display</h2>
               <ul className="mt-4 space-y-2 text-gray-300">
                 <li>• 2560 x 1600 resolution with 16:10 aspect ratio</li>
                 <li>• 144Hz variable refresh rate (31-144Hz VRR)</li>
@@ -156,7 +156,7 @@ export default function ProductHTMLView() {
             <div className="flex-1">
               <h2 className="text-2xl font-bold">AI-Powered Productivity</h2>
               <p className="mt-4 opacity-90">
-                Built-in Microsoft Copilot and LG's Hybrid AI technology.
+                Built-in Microsoft Copilot and LG&apos;s Hybrid AI technology.
                 Enjoy on-device AI features like Time Travel screen capture,
                 smart search, and document summarization - even offline.
               </p>
@@ -179,7 +179,7 @@ export default function ProductHTMLView() {
               <tbody>
                 <tr className="border-b border-gray-100">
                   <td className="bg-gray-50 px-4 py-3 font-medium text-gray-700">Display</td>
-                  <td className="px-4 py-3 text-gray-600">17" WQXGA (2560x1600), IPS, 144Hz VRR</td>
+                  <td className="px-4 py-3 text-gray-600">17&quot; WQXGA (2560x1600), IPS, 144Hz VRR</td>
                 </tr>
                 <tr className="border-b border-gray-100">
                   <td className="bg-gray-50 px-4 py-3 font-medium text-gray-700">Processor</td>

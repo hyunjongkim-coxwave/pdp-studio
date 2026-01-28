@@ -57,7 +57,7 @@ export default function LegalRiskList() {
     );
   }, [data]);
 
-  const handleApplySuggestion = (risk: LegalRisk) => {
+  const handleApplySuggestion = (_risk: LegalRisk) => {
     addToast("제안대로 수정되었습니다.", "success");
   };
 
@@ -104,7 +104,7 @@ export default function LegalRiskList() {
               </span>
             </div>
             <div className="mt-3 space-y-2 text-sm text-gray-700">
-              <p>원문: "{risk.original_text}"</p>
+              <p>원문: &quot;{risk.original_text}&quot;</p>
               <p>문제: {risk.issue}</p>
               <p>관련 법규: {risk.regulation}</p>
               <p className="text-xs text-gray-500">💡 수정 제안: {risk.recommendation}</p>

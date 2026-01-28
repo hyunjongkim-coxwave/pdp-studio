@@ -254,12 +254,12 @@ export default function Step7Page() {
             <div className="mt-4 space-y-4 text-sm">
               <div>
                 <p className="text-xs font-medium text-gray-500">제목</p>
-                <p className="mt-1 text-base text-gray-800">LG gram Pro 17" Laptop (17Z90TR)</p>
+                <p className="mt-1 text-base text-gray-800">LG gram Pro 17&quot; Laptop (17Z90TR)</p>
               </div>
               <div>
                 <p className="text-xs font-medium text-gray-500">설명</p>
                 <p className="mt-1 text-sm text-gray-600 leading-relaxed">
-                  Ultra-light 17" laptop with Intel Core Ultra 7, RTX 5050, 32GB RAM.
+                  Ultra-light 17&quot; laptop with Intel Core Ultra 7, RTX 5050, 32GB RAM.
                   Perfect for professionals and creators.
                 </p>
               </div>

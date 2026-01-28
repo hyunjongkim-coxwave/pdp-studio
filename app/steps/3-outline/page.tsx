@@ -87,6 +87,7 @@ export default function Step3Page() {
       };
     });
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOutline(initialOutline);
   }, [selectedScenario, selectedMarkets, componentsMaster]);
 
