@@ -16,8 +16,23 @@ interface PreviewPanelProps {
 export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
   const { addToast } = useToast();
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
-  const [isEbayModalOpen, setIsEbayModalOpen] = useState(false);
-  const ebayListingUrl = "https://www.ebay.com/";
+  const [uploadModal, setUploadModal] = useState<{
+    marketName: string;
+    url: string;
+  } | null>(null);
+
+  const uploadLinks: Record<string, string> = {
+    ebay: "https://www.ebay.com/",
+    otto: "https://www.otto.de/",
+    lazada: "https://www.lazada.com/",
+    shopee: "https://www.shopee.com/",
+    tiktok: "https://www.tiktok.com/",
+    rakuten: "https://www.rakuten.com/",
+    flipkart: "https://www.flipkart.com/",
+    mercado_libre: "https://www.mercadolibre.com/",
+    nocnoc: "https://www.nocnoc.com/",
+    makro: "https://www.makro.co.th/",
+  };
   const finalImages =
     scenario.final_pdp_images && scenario.final_pdp_images.length > 0
       ? scenario.final_pdp_images
@@ -44,11 +59,12 @@ export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
     setUploading((prev) => ({ ...prev, [marketId]: true }));
     setTimeout(() => {
       setUploading((prev) => ({ ...prev, [marketId]: false }));
-      if (marketId === "ebay") {
-        setIsEbayModalOpen(true);
-      } else {
-        addToast("업로드가 완료되었습니다.", "success");
-      }
+      const market = markets.find((item) => item.id === marketId);
+      const url = uploadLinks[marketId] ?? "https://www.lg.com/";
+      setUploadModal({
+        marketName: market?.name ?? "선택 마켓",
+        url,
+      });
     }, 1200);
   };
 
@@ -114,19 +130,19 @@ export default function PreviewPanel({ scenario, markets }: PreviewPanelProps) {
       </div>
 
       <Modal
-        isOpen={isEbayModalOpen}
-        onClose={() => setIsEbayModalOpen(false)}
-        title="eBay 업로드 완료"
+        isOpen={uploadModal !== null}
+        onClose={() => setUploadModal(null)}
+        title="업로드 완료"
       >
         <p className="text-sm text-gray-700">
-          eBay에 업로드가 완료되었습니다. 바로가기 링크를 확인하세요.
+          {uploadModal?.marketName} 업로드가 완료되었습니다. 바로가기 링크를 확인하세요.
         </p>
         <div className="mt-4 flex justify-end gap-2">
-          <Button variant="ghost" size="sm" onClick={() => setIsEbayModalOpen(false)}>
+          <Button variant="ghost" size="sm" onClick={() => setUploadModal(null)}>
             닫기
           </Button>
           <a
-            href={ebayListingUrl}
+            href={uploadModal?.url ?? "#"}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-700"
